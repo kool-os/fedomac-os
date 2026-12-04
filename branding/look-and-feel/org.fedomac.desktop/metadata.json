@@ -1,0 +1,17 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Fedomac OS"
+      }
+    ],
+    "Category": "System",
+    "Description": "Fedomac graphite and amber desktop layout",
+    "Id": "org.fedomac.desktop",
+    "License": "GPL-3.0-or-later",
+    "Name": "Fedomac Amber",
+    "Version": "1.0",
+    "Website": "https://github.com/kool-os/fedomac-os"
+  }
+}

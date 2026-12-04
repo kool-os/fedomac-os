@@ -37,6 +37,15 @@ curl --fail --location --silent --show-error \
 echo "08377deb3b355d34b9135a08b42744714c974595bf0e0f2a62d921c90b525011  $UTANIUM_RPM" | sha256sum --check --status || exit 1
 dnf -y install "$UTANIUM_RPM"
 rm -f "$UTANIUM_RPM"
+
+# Fetch this remix's artwork and install it into the target system.
+FEDIT=$(mktemp -d)
+curl --fail --location --silent --show-error \
+  https://codeload.github.com/kool-os/fedomac-os/tar.gz/refs/heads/main \
+  --output "$FEDIT/fedomac.tar.gz"
+tar -xzf "$FEDIT/fedomac.tar.gz" -C "$FEDIT"
+"$FEDIT"/fedomac-os-*/scripts/install-branding.sh
+rm -rf "$FEDIT"
 %end
 
 reboot
