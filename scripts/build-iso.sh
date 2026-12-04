@@ -17,7 +17,7 @@ if [[ "$(uname -m)" != x86_64 ]]; then
   exit 1
 fi
 if ! command -v mkksiso >/dev/null 2>&1; then
-  echo "mkksiso is missing. On Fedora, install the lorax-mkksiso package." >&2
+  echo "mkksiso is missing. On Fedora, install the lorax package." >&2
   exit 1
 fi
 if [[ "${EUID}" -ne 0 ]]; then

@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 120
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Build with Fedora 45 tools
         run: |
@@ -34,12 +34,12 @@ jobs:
             --workdir /workspace \
             fedora:45 \
             bash -euxo pipefail -c '
-              dnf install -y lorax-mkksiso lorax pykickstart curl coreutils
+              dnf install -y lorax pykickstart curl coreutils
               scripts/build-iso.sh /workspace/build
             '
 
       - name: Upload ISO and checksum
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: FedomacOS-45-x86_64
           path: |

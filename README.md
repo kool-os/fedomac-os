@@ -16,7 +16,7 @@ A Fedora based desktop concept using KDE Plasma, with a macOS inspired top bar, 
 - `config/fedomac-colors.colors` is a KDE color scheme.
 - `scripts/install-branding.sh` installs the artwork and schedules the custom Plasma layout at first login.
 - `scripts/apply-plasma-layout.sh` applies the top bar, centered dock, and wallpaper to the current Plasma session.
-- `scripts/build-iso.sh` builds a Fedora 45 x86_64 network installer ISO using `mkksiso` from Fedora’s `lorax-mkksiso` package.
+- `scripts/build-iso.sh` builds a Fedora 45 x86_64 network installer ISO using `mkksiso` from Fedora’s `lorax` package.
 - `.github/workflows/build-iso.yml` builds on changes to the OS configuration or on manual dispatch, then uploads the ISO and SHA-256 file as a 14-day Actions artifact.
 - Project Utanium source: [kool-os/project-utanium](https://github.com/kool-os/project-utanium). The Kickstart currently pins version `2026.17.0` for Fedora 45 x86_64; bump its URL and digest when you choose a newer release.
 
@@ -24,7 +24,7 @@ A Fedora based desktop concept using KDE Plasma, with a macOS inspired top bar, 
 
 The Kickstart installs Fedora KDE, Utanium, and the Fedomac artwork. The first Plasma login applies a slim top panel, centered bottom dock, custom wallpaper, and graphite/amber color scheme. You can apply the layout again in an existing session with `scripts/apply-plasma-layout.sh`; this resets the current Plasma panels and applies the Fedomac layout.
 
-Build the installer ISO on Fedora 45 x86_64 with `sudo dnf install lorax-mkksiso` followed by `sudo scripts/build-iso.sh`. On GitHub, run **Build Fedomac OS ISO** from the Actions tab or push changes to `main`; download the ISO and checksum from the completed run’s artifacts. The current Utanium RPM is a 95 MB Fedora 45 x86_64 release and installs during Kickstart post-installation, so the installer needs internet access. The Kickstart release and digest must be updated when you move beyond Fedora 45 or Utanium 2026.17.0.
+Build the installer ISO on Fedora 45 x86_64 with `sudo dnf install lorax` followed by `sudo scripts/build-iso.sh`. On GitHub, run **Build Fedomac OS ISO** from the Actions tab or push changes to `main`; download the ISO and checksum from the completed run’s artifacts. The current Utanium RPM is a 95 MB Fedora 45 x86_64 release and installs during Kickstart post-installation, so the installer needs internet access. The Kickstart release and digest must be updated when you move beyond Fedora 45 or Utanium 2026.17.0.
 
 ## Branding
 
