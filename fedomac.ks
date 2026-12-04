@@ -28,7 +28,8 @@ NetworkManager-wifi
 curl
 %end
 
-%post --log=/root/fedomac-post.log
+%post --interpreter=/bin/bash --log=/root/fedomac-post.log
+set -euo pipefail
 # Install the pinned Fedora x86_64 release of Project Utanium.
 UTANIUM_RPM=/tmp/utanium-2026.17.0-1.fc45.x86_64.rpm
 curl --fail --location --silent --show-error \

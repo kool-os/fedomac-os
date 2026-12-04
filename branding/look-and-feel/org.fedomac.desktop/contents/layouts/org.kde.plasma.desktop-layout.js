@@ -30,7 +30,7 @@ if (dockWidgets.length > 0) {
         "applications:org.kde.dolphin.desktop",
         "applications:firefox.desktop",
         "applications:org.kde.konsole.desktop",
-        "applications:org.fedomac.utanium.desktop"
+        "applications:utanium.desktop"
     ]);
 }
 
