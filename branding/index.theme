@@ -1,0 +1,11 @@
+[Icon Theme]
+Name=Fedomac
+Comment=Fedomac OS starter icons
+Inherits=breeze,hicolor
+Directories=apps/scalable
+
+[apps/scalable]
+Size=48
+Type=Scalable
+MinSize=16
+MaxSize=256
