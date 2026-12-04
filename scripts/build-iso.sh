@@ -3,29 +3,30 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="${1:-$ROOT/build}"
+FEDORA_RELEASE=45
+BOOT_ISO_URL="https://download.fedoraproject.org/pub/fedora/linux/releases/${FEDORA_RELEASE}/Everything/x86_64/os/images/boot.iso"
+BOOT_ISO="$OUT/Fedora-boot-x86_64-${FEDORA_RELEASE}.iso"
+OUTPUT_ISO="$OUT/FedomacOS-${FEDORA_RELEASE}-x86_64.iso"
 
 if [[ "$(uname -s)" != Linux ]]; then
-  echo "Build the ISO on a Fedora Linux host." >&2
+  echo "Build the installer ISO on Linux." >&2
   exit 1
 fi
 if [[ "$(uname -m)" != x86_64 ]]; then
-  echo "The current Fedomac Kickstart and Utanium RPM target x86_64." >&2
+  echo "The current Fedora base and Utanium RPM target x86_64." >&2
   exit 1
 fi
-if ! command -v livemedia-creator >/dev/null 2>&1; then
-  echo "livemedia-creator is missing. On Fedora, install the lorax package." >&2
+if ! command -v mkksiso >/dev/null 2>&1; then
+  echo "mkksiso is missing. On Fedora, install the lorax-mkksiso package." >&2
+  exit 1
+fi
+if [[ "${EUID}" -ne 0 ]]; then
+  echo "Run the ISO build as root (for example, with sudo)." >&2
   exit 1
 fi
 
 mkdir -p "$OUT"
-sudo livemedia-creator \
-  --make-iso \
-  --no-virt \
-  --ks "$ROOT/fedomac.ks" \
-  --resultdir "$OUT" \
-  --project FedomacOS \
-  --volid FedomacOS-45 \
-  --iso-only \
-  --iso-name FedomacOS-45-x86_64.iso \
-  --releasever 45 \
-  --macboot
+curl --fail --location --show-error --silent "$BOOT_ISO_URL" --output "$BOOT_ISO"
+mkksiso --ks "$ROOT/fedomac.ks" "$BOOT_ISO" "$OUTPUT_ISO"
+sha256sum "$OUTPUT_ISO" > "$OUTPUT_ISO.sha256"
+echo "Built $OUTPUT_ISO"

@@ -1,0 +1,15 @@
+[kdeglobals][General]
+ColorScheme=Fedomac Amber
+
+[kdeglobals][KDE]
+widgetStyle=Breeze
+
+[kdeglobals][Icons]
+Theme=Fedomac
+
+[plasmarc][Theme]
+name=Fedomac
+
+[kwinrc][org.kde.kdecoration2]
+ButtonsOnLeft=XIA
+ButtonsOnRight=

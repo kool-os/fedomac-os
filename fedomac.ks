@@ -1,6 +1,7 @@
 # Fedomac OS: Fedora KDE starter Kickstart
 # Validate this against the selected Fedora release before building install media.
 text
+url --url=https://download.fedoraproject.org/pub/fedora/linux/releases/45/Everything/x86_64/os/
 keyboard --vckeymap=us --xlayouts='us'
 lang en_US.UTF-8
 timezone Etc/UTC --utc
@@ -14,7 +15,7 @@ clearpart --all --initlabel
 autopart --type=btrfs
 
 %packages
-@kde-desktop-environment
+@^kde-desktop-environment
 plasma-workspace
 sddm
 sddm-kcm

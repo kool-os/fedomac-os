@@ -11,19 +11,29 @@ THEME_DIR=/usr/share/icons/Fedomac
 WALLPAPER_DIR=/usr/share/wallpapers/Fedomac/contents/images
 COLOR_DIR=/usr/share/color-schemes
 LOOK_AND_FEEL_DIR=/usr/share/plasma/look-and-feel/org.fedomac.desktop
+PLASMA_STYLE_DIR=/usr/share/plasma/desktoptheme/Fedomac
 
-install -d "$THEME_DIR/apps/scalable" "$WALLPAPER_DIR" "$COLOR_DIR" "$LOOK_AND_FEEL_DIR/contents/layouts" /etc/xdg /etc/skel/.config/autostart
+install -d "$THEME_DIR/apps/scalable" "$WALLPAPER_DIR" "$COLOR_DIR" "$LOOK_AND_FEEL_DIR/contents/layouts" "$LOOK_AND_FEEL_DIR/contents/colors" "$PLASMA_STYLE_DIR" /etc/xdg /etc/skel/.config/autostart
 install -m 644 "$ROOT/branding/index.theme" "$THEME_DIR/index.theme"
 install -m 644 "$ROOT/branding/apps/scalable/"*.svg "$THEME_DIR/apps/scalable/"
 install -m 644 "$ROOT/branding/wallpaper.svg" "$WALLPAPER_DIR/fedomac.svg"
 install -m 644 "$ROOT/config/fedomac-colors.colors" "$COLOR_DIR/Fedomac-Amber.colors"
 install -m 644 "$ROOT/branding/look-and-feel/org.fedomac.desktop/metadata.json" "$LOOK_AND_FEEL_DIR/metadata.json"
 install -m 644 "$ROOT/branding/look-and-feel/org.fedomac.desktop/contents/layouts/org.kde.plasma.desktop-layout.js" "$LOOK_AND_FEEL_DIR/contents/layouts/org.kde.plasma.desktop-layout.js"
+install -m 644 "$ROOT/branding/look-and-feel/org.fedomac.desktop/contents/defaults" "$LOOK_AND_FEEL_DIR/contents/defaults"
+install -m 644 "$ROOT/branding/look-and-feel/org.fedomac.desktop/contents/colors/Fedomac-Amber.colors" "$LOOK_AND_FEEL_DIR/contents/colors/Fedomac-Amber.colors"
+install -m 644 "$ROOT/branding/plasma-style/Fedomac/metadata.json" "$PLASMA_STYLE_DIR/metadata.json"
+install -m 644 "$ROOT/branding/plasma-style/Fedomac/plasmarc" "$PLASMA_STYLE_DIR/plasmarc"
+install -m 644 "$ROOT/branding/plasma-style/Fedomac/colors" "$PLASMA_STYLE_DIR/colors"
 
 # Set defaults for new Plasma sessions without replacing unrelated system settings.
 cat > /etc/xdg/kdeglobals <<'KDEGLOBALS'
 [General]
 ColorScheme=Fedomac Amber
+
+[KDE]
+LookAndFeelPackage=org.fedomac.desktop
+widgetStyle=Breeze
 
 [Icons]
 Theme=Fedomac

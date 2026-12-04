@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Name": "Fedomac",
+    "Description": "Graphite panels and warm amber accents for Fedomac OS",
+    "Id": "Fedomac",
+    "Version": "1.0",
+    "Category": "System",
+    "EnabledByDefault": true,
+    "License": "GPL-3.0-or-later",
+    "Website": "https://github.com/kool-os/fedomac-os"
+  },
+  "X-Plasma-API": "6.0"
+}

@@ -6,4 +6,4 @@ if ! command -v lookandfeeltool >/dev/null 2>&1; then
   exit 1
 fi
 
-lookandfeeltool --apply org.fedomac.desktop
+lookandfeeltool --resetLayout --apply org.fedomac.desktop
