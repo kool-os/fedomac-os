@@ -1,0 +1,53 @@
+name: Publish Fedomac ISO release
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_run_id:
+        description: Successful Build Fedomac OS ISO run ID
+        required: true
+        type: string
+      release_tag:
+        description: Release tag for the ISO
+        required: true
+        default: v0.1.0
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Download built ISO artifact
+        uses: actions/download-artifact@v7
+        with:
+          name: FedomacOS-45-x86_64
+          path: dist
+          run-id: ${{ inputs.build_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create GitHub release with ISO
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          ISO=dist/FedomacOS-45-x86_64.iso
+          SUM=dist/FedomacOS-45-x86_64.iso.sha256
+          test -s "$ISO"
+          test -s "$SUM"
+          NOTES="Fedora 45 KDE network installer for x86_64. Internet is required during installation to fetch Fedora packages, Fedomac branding, and the pinned Project Utanium RPM. This ISO build has not been boot-tested."
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$ISO" "$SUM" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$RELEASE_TAG" "$ISO" "$SUM" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Fedomac OS 45.0.0" \
+              --notes "$NOTES"
+          fi

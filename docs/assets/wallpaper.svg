@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1600">
+ <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#17191f"/><stop offset="1" stop-color="#303039"/></linearGradient><radialGradient id="glow"><stop stop-color="#dc8954" stop-opacity=".65"/><stop offset="1" stop-color="#dc8954" stop-opacity="0"/></radialGradient></defs>
+ <rect width="2560" height="1600" fill="url(#bg)"/>
+ <circle cx="1920" cy="600" r="650" fill="url(#glow)"/>
+ <path d="M0 1290Q640 860 1280 1270T2560 1090V1600H0Z" fill="#25262d" opacity=".8"/>
+ <path d="M0 1430Q700 1070 1320 1410T2560 1250V1600H0Z" fill="#191a20" opacity=".9"/>
+ <g transform="translate(1120 635)"><rect width="320" height="320" rx="76" fill="#202126" stroke="#ffffff" stroke-opacity=".14" stroke-width="3"/><path d="M82 222V90h174v32H121v35h112v31H121v34z" fill="#f0b36e"/><circle cx="239" cy="219" r="20" fill="#f3eee7"/></g>
+ <text x="1280" y="1030" text-anchor="middle" fill="#f3eee7" font-family="sans-serif" font-size="54" letter-spacing="12">FEDOMAC OS</text>
+</svg>

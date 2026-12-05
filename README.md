@@ -20,6 +20,12 @@ A Fedora based desktop concept using KDE Plasma, with a macOS inspired top bar, 
 - `.github/workflows/build-iso.yml` builds on changes to the OS configuration or on manual dispatch, then uploads the ISO and SHA-256 file as a 14-day Actions artifact.
 - Project Utanium source: [kool-os/project-utanium](https://github.com/kool-os/project-utanium). The Kickstart currently pins version `2026.17.0` for Fedora 45 x86_64; bump its URL and digest when you choose a newer release.
 
+## Download
+
+- Website: https://kool-os.github.io/fedomac-os/
+- ISO hosting: GitHub Releases (the ISO is too large for GitHub Pages).
+- After a successful ISO build, run **Publish Fedomac ISO release** in Actions with that build run ID. The download site points to the latest published release.
+
 ## Build status
 
 The Kickstart installs Fedora KDE, Utanium, and the Fedomac artwork. The first Plasma login applies a slim top panel, centered bottom dock, custom wallpaper, and graphite/amber color scheme. You can apply the layout again in an existing session with `scripts/apply-plasma-layout.sh`; this resets the current Plasma panels and applies the Fedomac layout.

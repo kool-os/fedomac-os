@@ -28,5 +28,8 @@ fi
 mkdir -p "$OUT"
 curl --fail --location --show-error --silent "$BOOT_ISO_URL" --output "$BOOT_ISO"
 mkksiso --ks "$ROOT/fedomac.ks" "$BOOT_ISO" "$OUTPUT_ISO"
-sha256sum "$OUTPUT_ISO" > "$OUTPUT_ISO.sha256"
+(
+  cd "$OUT"
+  sha256sum "$(basename "$OUTPUT_ISO")" > "$(basename "$OUTPUT_ISO").sha256"
+)
 echo "Built $OUTPUT_ISO"
