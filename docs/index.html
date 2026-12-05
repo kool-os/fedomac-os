@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191f">
+  <meta name="description" content="Download Fedomac OS, a Fedora KDE desktop remix with original artwork and Project Utanium built in.">
+  <title>Fedomac OS — Download</title>
+  <link rel="icon" href="assets/fedomac-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Live release + commit sections (filled in by the script below) */
+    .live { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 56px; }
+    .live section { padding: 22px 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+    .live h2 { margin: 0 0 14px; font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; color: var(--amber); }
+    .live .big { font-size: 1.8rem; font-weight: 700; letter-spacing: -.03em; }
+    .live .meta { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
+    .live ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .live li { display: grid; gap: 2px; }
+    .live li a { text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
+    .live li a:hover { color: var(--amber); }
+    .live li span { color: var(--muted); font-size: .8rem; }
+    @media (max-width: 720px) { .live { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="brand">
+      <img src="assets/fedomac-mark.svg" alt="Fedomac OS mark" width="44" height="44">
+      <span>Fedomac OS</span>
+      <a class="source-link" href="https://github.com/kool-os/fedomac-os">Source on GitHub <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="pulse"></span> Fedora 45 · KDE Plasma · x86_64</p>
+      <h1 id="hero-title">Your desktop,<br><em>reimagined.</em></h1>
+      <p class="intro">Fedomac OS pairs Fedora KDE with a graphite-and-amber desktop, a centered app dock, original icons, and Project Utanium built in.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/kool-os/fedomac-os/releases/latest/download/FedomacOS-45-x86_64.iso" download>
+          <span aria-hidden="true">↓</span> Download ISO <small id="iso-size">~1.2 GB</small>
+        </a>
+        <a class="button secondary" href="https://github.com/kool-os/fedomac-os/releases/latest/download/FedomacOS-45-x86_64.iso.sha256">SHA-256 checksum</a>
+      </div>
+      <p class="release-note">Get the current installer from the latest <a href="https://github.com/kool-os/fedomac-os/releases/latest">Fedomac release</a>.</p>
+    </section>
+
+    <div class="live" aria-label="Latest release and recent changes">
+      <section aria-labelledby="rel-title">
+        <h2 id="rel-title">Latest release</h2>
+        <div class="big" id="rel-tag">Loading…</div>
+        <p class="meta" id="rel-meta"></p>
+        <p class="meta"><a id="rel-link" href="https://github.com/kool-os/fedomac-os/releases">All releases</a></p>
+      </section>
+      <section aria-labelledby="commits-title">
+        <h2 id="commits-title">Recent changes</h2>
+        <ul id="commits"><li><span>Loading…</span></li></ul>
+      </section>
+    </div>
+
+    <section class="details" aria-label="What's included">
+      <article><span class="number">01</span><h2>Fedora + KDE</h2><p>A network installer for 64-bit x86 PCs, with KDE Plasma as the desktop.</p></article>
+      <article><span class="number">02</span><h2>Fedomac look</h2><p>Amber accents, custom app icons, original wallpaper, a top bar, and centered dock.</p></article>
+      <article><span class="number">03</span><h2>Utanium included</h2><p>Project Utanium installs as a system app during setup. Internet access is required.</p></article>
+    </section>
+
+    <footer><span>Independent Fedora community remix. Not affiliated with Apple or the Fedora Project.</span><a href="https://github.com/kool-os/fedomac-os/actions">Build history</a></footer>
+  </main>
+
+  <script>
+  (function () {
+    var REPO = 'kool-os/fedomac-os';
+    var API = 'https://api.github.com/repos/' + REPO;
+
+    function getJSON(url) {
+      return fetch(url, { headers: { Accept: 'application/vnd.github+json' } })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    }
+    function safeLink(url, fallback) {
+      return typeof url === 'string' && url.indexOf('https://github.com/') === 0 ? url : fallback;
+    }
+    function fmtDate(iso) {
+      var d = new Date(iso);
+      return isNaN(d) ? '' : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    getJSON(API + '/releases/latest').then(function (rel) {
+      document.getElementById('rel-tag').textContent = rel.tag_name || rel.name || 'Latest';
+      var iso = (rel.assets || []).filter(function (a) { return /\.iso$/.test(a.name); })[0];
+      var bits = ['Published ' + fmtDate(rel.published_at)];
+      if (iso && iso.size) {
+        var gb = (iso.size / 1073741824).toFixed(2) + ' GB';
+        bits.push('ISO ' + gb);
+        document.getElementById('iso-size').textContent = '~' + gb;
+      }
+      document.getElementById('rel-meta').textContent = bits.join(' · ');
+      document.getElementById('rel-link').href = safeLink(rel.html_url, 'https://github.com/' + REPO + '/releases');
+      document.getElementById('rel-link').textContent = 'Release notes';
+    }).catch(function () {
+      document.getElementById('rel-tag').textContent = 'No release yet';
+      document.getElementById('rel-meta').textContent = 'Check back soon.';
+    });
+
+    getJSON(API + '/commits?per_page=5').then(function (commits) {
+      var ul = document.getElementById('commits');
+      ul.textContent = '';
+      commits.forEach(function (c) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.textContent = String((c.commit && c.commit.message) || '').split('\n')[0];
+        a.href = safeLink(c.html_url, 'https://github.com/' + REPO + '/commits');
+        var s = document.createElement('span');
+        s.textContent = fmtDate(c.commit && c.commit.author && c.commit.author.date) + ' · ' + String(c.sha || '').slice(0, 7);
+        li.appendChild(a);
+        li.appendChild(s);
+        ul.appendChild(li);
+      });
+    }).catch(function () {
+      document.getElementById('commits').innerHTML = '<li><span>Couldn’t load recent changes.</span></li>';
+    });
+  })();
+  </script>
+</body>
+</html>
